@@ -39,6 +39,7 @@ Stock changes (issue/return) run inside Postgres functions with row locks, so tw
 1. Create a project at <https://supabase.com>.
 2. Open **SQL Editor → New query**, paste [`supabase/schema.sql`](supabase/schema.sql) and **Run**.
 3. Do the same with [`supabase/seed.sql`](supabase/seed.sql) (10 categories, 27 sample books).
+   > If you ran an older copy of `schema.sql` and see **"permission denied for table …"**, run [`supabase/grants.sql`](supabase/grants.sql) once.
 4. In **Project Settings → API**, copy the **Project URL**, the **anon public** key and the **service_role** key.
 
 ### 2. Backend

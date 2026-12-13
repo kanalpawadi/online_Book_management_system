@@ -18,7 +18,13 @@ async function request(path, { method = 'GET', body, auth = true } = {}) {
   }
   if (res.status === 204) return null;
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+  if (!res.ok) {
+    // No JSON error from our API → the request never reached it (e.g. Vite proxy while the server is down/restarting).
+    if (!data.error && res.status >= 500) {
+      throw new Error('Cannot reach the API server. Make sure the backend is running (cd server; npm run dev) and try again.');
+    }
+    throw new Error(data.error || `Request failed (${res.status})`);
+  }
   return data;
 }
 

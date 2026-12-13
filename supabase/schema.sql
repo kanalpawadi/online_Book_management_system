@@ -194,6 +194,17 @@ revoke execute on function public.return_issue(bigint, numeric) from public, ano
 grant  execute on function public.approve_issue(bigint, int)    to service_role;
 grant  execute on function public.return_issue(bigint, numeric) to service_role;
 
+-- ---------- Table privileges ------------------------------------------
+-- Newer Supabase projects no longer auto-grant access to tables created
+-- in the SQL editor, so grant explicitly. (Same as supabase/grants.sql.)
+
+grant usage on schema public to anon, authenticated, service_role;
+grant all privileges on all tables    in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+grant select on public.categories, public.books to anon, authenticated;
+grant select on public.profiles, public.issues  to authenticated;
+grant execute on function public.is_admin() to authenticated, service_role;
+
 -- ---------- Row Level Security ---------------------------------------
 -- The Express backend uses the service-role key (bypasses RLS).
 -- These policies protect the data if anyone queries Supabase directly
